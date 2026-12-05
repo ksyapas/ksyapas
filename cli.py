@@ -12,6 +12,9 @@ from calc.arrays import MIN_VALUE, MAX_VALUE, MAX_COUNT
 from calc.arrays import binary_search, generate_array
 from calc.sorting import METHODS
 
+from calc.arrays import shuffle
+from calc.selection import statistic
+
 
 def read_array(path=None):
     """Читает массив целых чисел из файла или с клавиатуры"""
@@ -95,11 +98,11 @@ def sort_array(input_path, output_path, method,
         else:
             sorting_function(numbers, descending)
 
-        write_array(
-            numbers,
-            output_path,
-            "Отсортированный массив"
-        )
+        #write_array(
+        #    numbers,
+         #   output_path,
+          #  "Отсортированный массив"
+       # )
 
     except (ValueError, OSError, KeyError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
@@ -127,6 +130,38 @@ def search_array(input_path, target, show_index=False):
         print(f"Ошибка: {error}", file=sys.stderr)
         raise SystemExit(1)
 
+# Обработка поиска порядковой статистики
+def select_array(input_path, k, seed=None):
+    try:
+        numbers = read_array(input_path)
+
+        result = statistic(numbers, k, seed)
+
+        print("Значение порядковой статистики:", result)
+
+    except (ValueError, OSError) as error:
+        print(f"Ошибка: {error}", file=sys.stderr)
+        return 1
+
+    return 0
+
+
+# Обработка перемешивания массива
+def shuffle_array(input_path, output_path, seed=None):
+    try:
+        numbers = read_array(input_path)
+        shuffle(numbers, seed)
+        if output_path is None:
+            print("Перемешанный массив:")
+            print(*numbers)
+        else:
+            write_array(numbers, output_path)
+            print(f"Записано {len(numbers)} элементов в файл {output_path}")
+        print("Массив перемешан.")
+    except (ValueError, OSError) as error:
+        print("Ошибка:", error, file=sys.stderr)
+        return 1
+    return 0
 
 def main():
     parser = argparse.ArgumentParser(
@@ -244,6 +279,40 @@ def main():
         help="Показать позицию найденного числа"
     )
 
+        # Команда select
+    select_parser = subparsers.add_parser("select")
+    select_parser.add_argument(
+        "-k",
+        "--rank",
+        type=int,
+        required=True
+    )
+    select_parser.add_argument(
+        "-i",
+        "--input",
+        type=str
+    )
+    select_parser.add_argument(
+        "--seed",
+        type=int
+    )
+    # Команда shuffle
+    shuffle_parser = subparsers.add_parser("shuffle")
+    shuffle_parser.add_argument(
+        "-i",
+        "--input",
+        type=str
+    )
+    shuffle_parser.add_argument(
+        "--seed",
+        type=int
+    )
+    shuffle_parser.add_argument(
+        "-o",
+        "--output",
+        type=str
+    )
+
     args = parser.parse_args()
 
     # Обработка команды fill
@@ -265,6 +334,24 @@ def main():
             args.method,
             args.order == "desc",
             args.time
+        )
+        raise SystemExit(exit_code)
+
+        # Обработка команды select
+    elif args.command == "select":
+        exit_code = select_array(
+            args.input,
+            args.rank,
+            args.seed
+        )
+        raise SystemExit(exit_code)
+    
+    # Обработка команды shuffle
+    elif args.command == "shuffle":
+        exit_code = shuffle_array(
+            args.input,
+            args.output,
+            args.seed
         )
         raise SystemExit(exit_code)
 

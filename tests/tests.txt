@@ -1,0 +1,40 @@
+Лабораторная работа № 5
+
+python laba_5.py select -k 4 -i selection.txt --seed 1
+Ожидаемый результат: Значение порядковой статистики: 35. Код 0.
+
+python laba_5.py select -k 0 -i selection.txt
+Ожидаемый результат: ошибка. Код 1.
+
+python laba_5.py select -k 10 -i selection.txt
+Ожидаемый результат: ошибка. Код 1.
+
+python laba_5.py select -k abc -i selection.txt
+Ожидаемый результат: ошибка argparse. Код 2.
+
+python laba_5.py shuffle -i selection.txt --seed 1 -o shuffled.txt
+Ожидаемый результат: записано 9 элементов. Массив перемешан. Код 0.
+
+python laba_5.py shuffle -i selection.txt --seed 1 -o shuffled2.txt
+Ожидаемый результат: содержимое совпадает с shuffled.txt.
+
+python laba_5.py select -k 2
+Ввод: 5 2 2 9 и пустая строка. Ожидаемый результат: 2.
+
+python laba_5.py shuffle --seed 1
+Ввод: 1 2 3 4 5 и пустая строка. Ожидаемый результат: перемешанный массив.
+
+python laba_5.py select -k 1 -i missing.txt
+При отсутствии файла: ошибка чтения. Код 1.
+
+python laba_5.py select -k 1
+Ввод пустой строки: ошибка. Код 1.
+
+python laba_5.py select -k 1
+Ввод: 101 и пустая строка. Ошибка диапазона. Код 1.
+
+python laba_5.py shuffle -i selection.txt -o missing_folder/result.txt
+При отсутствии папки: ошибка записи. Код 1.
+
+python -m unittest discover -s tests -v
+Ожидаемый результат: OK.

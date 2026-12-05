@@ -8,11 +8,16 @@ def before(a, b, descending=False):
 
 #Сортирровка пузырьком
 def bubble_sort(values, descending=False):
+    """Сортировка массива пузырьком."""
     n = len(values)
     for i in range(n - 1):
+        swapped = False
         for j in range(n - 1 - i):
             if before(values[j + 1], values[j], descending):
                 values[j], values[j + 1] = values[j + 1], values[j]
+                swapped = True
+        if not swapped:
+            break
 
 #Сортировка выбором
 def selection_sort(values, descending=False):
@@ -57,34 +62,29 @@ def counting_sort(values, descending=False):
 
 #Быстрая сортировка
 def quick(values, descending=False):
-    _quick_sort(values, 0, len(values) - 1, descending)
+    quick_sort(values, 0, len(values) - 1, descending)
 
-def _quick_sort(values, left, right, descending):
+def quick_sort(values, left, right, descending):
     while left < right:
         pivot = values[(left + right) // 2]
-
         i = left
         j = right
-
         while i <= j:
             while before(values[i], pivot, descending):
                 i += 1
-
             while before(pivot, values[j], descending):
                 j -= 1
-
             if i <= j:
                 values[i], values[j] = values[j], values[i]
                 i += 1
                 j -= 1
-
         if j - left < right - i:
             if left < j:
-                _quick_sort(values, left, j, descending)
+                quick_sort(values, left, j, descending)
             left = i
         else:
             if i < right:
-                _quick_sort(values, i, right, descending)
+                quick_sort(values, i, right, descending)
             right = j
 
 #Сортировка слиянием     
